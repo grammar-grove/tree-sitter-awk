@@ -1,0 +1,28 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "awk",
+      "camelcase": "Awk",
+      "scope": "source.awk",
+      "path": ".",
+      "file-types": ["awk", "gawk"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^(awk|gawk)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "AWK grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Stanislav Chernov",
+        "email": "ch-e-st@yandex.ru"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-awk"
+    }
+  }
+}

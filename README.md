@@ -1,35 +1,37 @@
-tree-sitter-awk
-================
+# tree-sitter-awk
 
-[![tests](https://github.com/Beaglefoot/tree-sitter-awk/actions/workflows/tests.yml/badge.svg)](https://github.com/Beaglefoot/tree-sitter-awk/actions/workflows/tests.yml)
-[![npm](https://img.shields.io/npm/v/tree-sitter-awk)](https://www.npmjs.com/package/tree-sitter-awk)
+[![CI](https://github.com/grammar-grove/tree-sitter-awk/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-awk/actions/workflows/ci.yml)
 
-GNU AWK grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter).
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for AWK (GNU AWK), maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
+## Origin
 
-### Development
+Forked from [Beaglefoot/tree-sitter-awk](https://github.com/Beaglefoot/tree-sitter-awk) and detached from its fork network.
+Upstream changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last
+synced commit.
 
-Install the dependencies:
+## Use
 
-    yarn
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-Although grammar is basically a JS file you can still benefit from types (references, go to implementation, renames...).
+## Develop
 
-To build types in watch mode:
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
-    yarn types:watch
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
 
-Test:
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
-    yarn test
+## License
 
-To ease generating test results create a fragment code in some file and run:
-
-    npx tree-sitter parse <your_file> | yarn -s trim
-
-You can simplify process further by piping result into `xclip` or alike.
-
-### References
-
-* [GAWK Man page](https://www.man7.org/linux/man-pages/man1/gawk.1.html)
-* [Original Bison grammar](http://git.savannah.gnu.org/cgit/gawk.git/tree/awkgram.y)
+[MIT](LICENSE), with the upstream authors' copyright retained.
